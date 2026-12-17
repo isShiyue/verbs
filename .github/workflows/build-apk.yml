@@ -23,9 +23,7 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
+      # 关键修改：直接使用 sdkmanager 安装所需组件，跳过有问题的 setup-android@v3
       - name: Install Android platform
         run: |
           yes | sdkmanager --licenses >/dev/null 2>&1 || true

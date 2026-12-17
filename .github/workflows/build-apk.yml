@@ -40,6 +40,12 @@ jobs:
           cp index.html app/src/main/assets/index.html
           cp icon-512.png app/src/main/res/drawable/ic_launcher.png
 
+          cat > gradle.properties <<'EOF'
+          android.useAndroidX=true
+          android.enableJetifier=true
+          org.gradle.jvmargs=-Xmx2048m
+          EOF
+
           cat > settings.gradle <<'EOF'
           pluginManagement {
             repositories { google(); mavenCentral(); gradlePluginPortal() }

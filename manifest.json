@@ -1,0 +1,19 @@
+{
+  "name": "不规则动词三态练习",
+  "short_name": "动词三态",
+  "description": "看一个形式，写出另外两个形式与中文意思，支持错题本和自定义词库。",
+  "start_url": "/verbs/",
+  "scope": "/verbs/",
+  "display": "standalone",
+  "background_color": "#f6f1e9",
+  "theme_color": "#2f6d5a",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

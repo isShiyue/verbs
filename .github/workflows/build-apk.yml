@@ -18,10 +18,18 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
       - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform
         run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0" >/dev/null || true
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" >/dev/null
 
       - name: Generate WebView project
         run: |
@@ -43,7 +51,7 @@ jobs:
 
           cat > build.gradle <<'EOF'
           plugins {
-            id 'com.android.application' version '8.1.2' apply false
+            id 'com.android.application' version '8.5.2' apply false
           }
           EOF
 
@@ -91,6 +99,7 @@ jobs:
 
           import android.app.Activity;
           import android.os.Bundle;
+          import android.webkit.WebChromeClient;
           import android.webkit.WebResourceRequest;
           import android.webkit.WebResourceResponse;
           import android.webkit.WebSettings;
@@ -110,6 +119,7 @@ jobs:
               final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();
+              w.setWebChromeClient(new WebChromeClient());
               w.setWebViewClient(new WebViewClientCompat() {
                 @Override
                 public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
